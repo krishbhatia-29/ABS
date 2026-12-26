@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Astute Business Solutions | Recovery, Verification & Portfolio Governance</title>
-  <meta name="description" content="Astute Business Solutions provides RBI-aligned debt recovery, field verification, and portfolio governance for banks, NBFCs, and fintech institutions." />
+  <meta name="description" content="Astute Business Solutions provides debt recovery, verification, and portfolio support for banks, NBFCs, and fintech companies." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -16,13 +16,12 @@
         extend: {
           fontFamily: {
             sans: ['Plus Jakarta Sans', 'sans-serif'],
-            serif: ['Instrument Serif', 'serif'],
+            serif: ['"Times New Roman"', 'Times', 'Georgia', 'serif'],
           },
           colors: {
             crimson: {
               DEFAULT: '#8F1D24',
               dark: '#6E141A',
-              soft: '#F9ECEC',
             },
             canvas: {
               light: '#F7F6F2',
@@ -38,7 +37,6 @@
     }
   </script>
   <script>
-    // Apply saved or system theme before first paint to avoid flash
     (function () {
       const saved = localStorage.getItem('abs-theme');
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -53,66 +51,54 @@
   <!-- Header -->
   <header class="sticky top-0 z-50 bg-canvas-light/90 dark:bg-canvas-dark/90 backdrop-blur-md border-b border-stone-200 dark:border-stone-800">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Brand Logo (always on a crisp light chip so black wordmark remains legible in dark mode) -->
-      <a href="#" class="flex items-center gap-3 shrink-0" aria-label="Astute Business Solutions Home">
-        <span class="inline-flex items-center justify-center h-11 px-3 rounded-lg bg-white border border-stone-200 shadow-xs">
+      <!-- Brand Logo (~20% larger + single-line name) -->
+      <a href="#" class="flex items-center gap-3.5 shrink-0" aria-label="Astute Business Solutions Home">
+        <span class="inline-flex items-center justify-center h-[52px] px-3.5 rounded-lg bg-white border border-stone-200 shadow-xs">
           <img
             src="ABS%20LOGO%20(2).png"
             alt="ABS - Astute Business Solutions"
-            class="h-7 w-auto object-contain"
-            onerror="this.parentElement.innerHTML='<span class=\'font-bold tracking-tight text-stone-950 text-lg\'>A<span class=\'text-[#8F1D24]\'>B</span>S</span>'"
+            class="h-[34px] w-auto object-contain"
+            onerror="this.parentElement.innerHTML='<span class=\'font-serif font-bold tracking-tight text-stone-950 text-2xl\'>A<span class=\'text-[#8F1D24]\'>B</span>S</span>'"
           />
         </span>
-        <span class="hidden sm:block leading-tight">
-          <span class="block text-xs font-semibold tracking-[0.16em] uppercase text-stone-900 dark:text-stone-100">Astute Business</span>
-          <span class="block text-[11px] tracking-wider uppercase text-stone-500 dark:text-stone-400">Solutions</span>
+        <span class="hidden sm:inline text-xs sm:text-sm font-semibold tracking-[0.14em] uppercase whitespace-nowrap text-stone-900 dark:text-stone-100">
+          Astute Business Solutions
         </span>
       </a>
 
       <!-- Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-7 text-sm text-stone-600 dark:text-stone-300">
-        <a href="#mandate" class="hover:text-crimson dark:hover:text-red-300 transition">Mandate</a>
+        <a href="#mandate" class="hover:text-crimson dark:hover:text-red-300 transition">About</a>
         <a href="#services" class="hover:text-crimson dark:hover:text-red-300 transition">Services</a>
         <a href="#leadership" class="hover:text-crimson dark:hover:text-red-300 transition">Leadership</a>
-        <a href="#credentials" class="hover:text-crimson dark:hover:text-red-300 transition">Credentials</a>
+        <a href="#credentials" class="hover:text-crimson dark:hover:text-red-300 transition">Clients &amp; Awards</a>
         <a href="#careers" class="hover:text-crimson dark:hover:text-red-300 transition">Careers</a>
         <a href="#contact" class="px-4 py-2 rounded-md bg-crimson hover:bg-crimson-dark text-white font-medium transition">
-          Engage
+          Contact
         </a>
       </nav>
 
-      <!-- Theme Toggle + Mobile Menu -->
-      <div class="flex items-center gap-2">
-        <button
-          id="theme-toggle"
-          type="button"
-          class="px-3 py-1.5 rounded-md border border-stone-300 dark:border-stone-700 text-xs font-medium text-stone-700 dark:text-stone-200 hover:border-crimson dark:hover:border-red-400 transition"
-          aria-label="Toggle light or dark theme"
-        >
-          <span id="theme-label">Dark</span>
-        </button>
-
-        <button
-          id="mobile-toggle"
-          type="button"
-          class="lg:hidden p-2 rounded-md border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-200"
-          aria-label="Toggle navigation menu"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/>
-          </svg>
-        </button>
-      </div>
+      <!-- Mobile Menu -->
+      <button
+        id="mobile-toggle"
+        type="button"
+        class="lg:hidden p-2 rounded-md border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-200"
+        aria-label="Toggle navigation menu"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
     </div>
 
     <!-- Mobile Nav -->
     <div id="mobile-nav" class="hidden lg:hidden border-t border-stone-200 dark:border-stone-800 bg-surface-light dark:bg-surface-dark px-5 py-4 space-y-2.5 text-sm">
-      <a href="#mandate" class="block py-1.5 text-stone-700 dark:text-stone-300">Mandate</a>
+      <a href="#mandate" class="block py-1.5 text-stone-700 dark:text-stone-300">About</a>
       <a href="#services" class="block py-1.5 text-stone-700 dark:text-stone-300">Services</a>
       <a href="#leadership" class="block py-1.5 text-stone-700 dark:text-stone-300">Leadership</a>
-      <a href="#credentials" class="block py-1.5 text-stone-700 dark:text-stone-300">Credentials</a>
+      <a href="#credentials" class="block py-1.5 text-stone-700 dark:text-stone-300">Clients &amp; Awards</a>
       <a href="#careers" class="block py-1.5 text-stone-700 dark:text-stone-300">Careers</a>
-      <a href="#contact" class="block mt-2 py-2.5 text-center rounded-md bg-crimson text-white font-medium">Engage</a>
+      <a href="#contact" class="block mt-2 py-2.5 text-center rounded-md bg-crimson text-white font-medium">Contact</a>
     </div>
   </header>
 
@@ -124,408 +110,4 @@
           <p class="text-xs font-semibold tracking-[0.2em] uppercase text-crimson dark:text-red-400 mb-5">
             Precision · Compliance · Performance
           </p>
-          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.03] tracking-tight text-stone-950 dark:text-white mb-6">
-            Disciplined recovery for institutional credit.
-          </h1>
-          <p class="text-base sm:text-lg text-stone-600 dark:text-stone-300 max-w-2xl leading-relaxed mb-9">
-            Operating for over a decade across India, Astute Business Solutions assists banks, NBFCs, and lending platforms with auditable collections, risk verification, and portfolio resolution.
-          </p>
-          <div class="flex flex-wrap gap-3.5">
-            <a href="#contact" class="px-6 py-3 rounded-md bg-crimson hover:bg-crimson-dark text-white text-sm font-medium transition">
-              Request Portfolio Consultation
-            </a>
-            <a href="#services" class="px-6 py-3 rounded-md border border-stone-300 dark:border-stone-700 text-stone-800 dark:text-stone-200 hover:border-stone-500 text-sm font-medium transition">
-              Review Capabilities
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-4 grid grid-cols-3 lg:grid-cols-1 gap-4 border-t lg:border-t-0 lg:border-l border-stone-200 dark:border-stone-800 pt-8 lg:pt-0 lg:pl-8">
-          <div>
-            <div class="font-serif text-4xl text-stone-950 dark:text-white">10+ yrs</div>
-            <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">Institutional recovery footprint</div>
-          </div>
-          <div>
-            <div class="font-serif text-4xl text-crimson dark:text-red-400">25+ yrs</div>
-            <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">Principal governance experience</div>
-          </div>
-          <div>
-            <div class="font-serif text-4xl text-stone-950 dark:text-white">Pan-India</div>
-            <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">New Delhi hub &amp; regional field</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Mandate, Vision & Mission -->
-    <section id="mandate" class="py-20 border-b border-stone-200 dark:border-stone-800">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12">
-        <div class="lg:col-span-5">
-          <p class="text-xs font-semibold tracking-[0.18em] uppercase text-stone-500 dark:text-stone-400 mb-3">Institutional Mandate</p>
-          <h2 class="font-serif text-4xl text-stone-950 dark:text-white leading-tight mb-5">
-            Accountability built into every interaction.
-          </h2>
-          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed mb-6">
-            From New Delhi, our teams pair centralized tele-calling infrastructure with localized field resolution across Delhi NCR, extending into select corridors of Uttar Pradesh and Uttarakhand.
-          </p>
-          <div class="rounded-xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-surface-light dark:bg-surface-dark">
-            <img
-              src="office.jpg"
-              alt="Astute Business Solutions operations floor in New Delhi"
-              class="w-full h-48 object-cover"
-              onerror="this.parentElement.classList.add('p-5'); this.replaceWith(Object.assign(document.createElement('div'), {className:'text-xs text-stone-500 dark:text-stone-400', textContent:'Operations Floor · Surya Complex, Vikas Puri, New Delhi (upload office.jpg to display photo)'}))"
-            />
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
-          <div class="p-7 rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800">
-            <p class="text-xs font-semibold tracking-[0.16em] uppercase text-crimson dark:text-red-400 mb-3">Direction</p>
-            <h3 class="font-serif text-3xl text-stone-950 dark:text-white mb-3">Vision</h3>
-            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              Set the benchmark for ethical asset resolution and credit verification, earning enduring institutional confidence through verifiable standards.
-            </p>
-          </div>
-
-          <div class="p-7 rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800">
-            <p class="text-xs font-semibold tracking-[0.16em] uppercase text-crimson dark:text-red-400 mb-3">Execution</p>
-            <h3 class="font-serif text-3xl text-stone-950 dark:text-white mb-3">Mission</h3>
-            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              Combine trained personnel, documented workflows, and measured outreach so lenders recover exposures without reputational friction.
-            </p>
-          </div>
-
-          <div class="sm:col-span-2 p-7 rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800">
-            <p class="text-xs font-semibold tracking-[0.16em] uppercase text-stone-500 dark:text-stone-400 mb-2">Safeguards</p>
-            <h3 class="text-base font-semibold text-stone-950 dark:text-white mb-2">Regulatory &amp; Data Governance</h3>
-            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              Operations follow RBI-aligned conduct norms, client-mandated escalation rules, controlled borrower communication, data confidentiality, and periodic internal audits.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Services & 6-Stage Workflow -->
-    <section id="services" class="py-20 border-b border-stone-200 dark:border-stone-800">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <div>
-            <p class="text-xs font-semibold tracking-[0.18em] uppercase text-crimson dark:text-red-400 mb-2">Practice Areas</p>
-            <h2 class="font-serif text-4xl sm:text-5xl text-stone-950 dark:text-white">Services &amp; operating cadence</h2>
-          </div>
-          <p class="text-sm text-stone-500 dark:text-stone-400 max-w-sm">
-            Structured for early buckets through write-offs, secured and unsecured.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6 mb-14">
-          <div class="p-7 rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800">
-            <span class="text-xs font-mono text-stone-400">01</span>
-            <h3 class="text-lg font-semibold text-stone-950 dark:text-white mt-3 mb-2">Portfolio Recovery</h3>
-            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              Segmented resolution across delinquent, NPA, and charged-off mandates using calibrated calling and field protocols.
-            </p>
-          </div>
-          <div class="p-7 rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800">
-            <span class="text-xs font-mono text-stone-400">02</span>
-            <h3 class="text-lg font-semibold text-stone-950 dark:text-white mt-3 mb-2">Field &amp; Credit Verification</h3>
-            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              Independent residence, business, and collateral checks that strengthen underwriting and risk mitigation.
-            </p>
-          </div>
-          <div class="p-7 rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800">
-            <span class="text-xs font-mono text-stone-400">03</span>
-            <h3 class="text-lg font-semibold text-stone-950 dark:text-white mt-3 mb-2">Reporting &amp; Oversight</h3>
-            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-              Reconciled MIS tracking, disposition audits, and scheduled reviews aligned to lender governance calendars.
-            </p>
-          </div>
-        </div>
-
-        <!-- Compact 6-Stage Sequence -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-4">
-          <div class="p-4 rounded-lg border border-stone-200 dark:border-stone-800">
-            <div class="text-xs font-semibold text-crimson dark:text-red-400 mb-1">Step 1</div>
-            <div class="text-sm font-medium text-stone-950 dark:text-white">Segmentation</div>
-            <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">Bucket &amp; risk triage</div>
-          </div>
-          <div class="p-4 rounded-lg border border-stone-200 dark:border-stone-800">
-            <div class="text-xs font-semibold text-crimson dark:text-red-400 mb-1">Step 2</div>
-            <div class="text-sm font-medium text-stone-950 dark:text-white">Validation</div>
-            <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">KYC &amp; priority queue</div>
-          </div>
-          <div class="p-4 rounded-lg border border-stone-200 dark:border-stone-800">
-            <div class="text-xs font-semibold text-crimson dark:text-red-400 mb-1">Step 3</div>
-            <div class="text-sm font-medium text-stone-950 dark:text-white">Dialer Outreach</div>
-            <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">Logged &amp; timed contact</div>
-          </div>
-          <div class="p-4 rounded-lg border border-stone-200 dark:border-stone-800">
-            <div class="text-xs font-semibold text-crimson dark:text-red-400 mb-1">Step 4</div>
-            <div class="text-sm font-medium text-stone-950 dark:text-white">Settlements</div>
-            <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">Policy-bound closures</div>
-          </div>
-          <div class="p-4 rounded-lg border border-stone-200 dark:border-stone-800">
-            <div class="text-xs font-semibold text-crimson dark:text-red-400 mb-1">Step 5</div>
-            <div class="text-sm font-medium text-stone-950 dark:text-white">Legal &amp; Asset</div>
-            <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">Authorized enforcement</div>
-          </div>
-          <div class="p-4 rounded-lg border border-stone-200 dark:border-stone-800">
-            <div class="text-xs font-semibold text-crimson dark:text-red-400 mb-1">Step 6</div>
-            <div class="text-sm font-medium text-stone-950 dark:text-white">Client Review</div>
-            <div class="text-xs text-stone-500 dark:text-stone-400 mt-1">Audit &amp; calibration</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Leadership -->
-    <section id="leadership" class="py-20 border-b border-stone-200 dark:border-stone-800">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-12 gap-10 items-center">
-        <div class="md:col-span-4">
-          <div class="aspect-[4/5] rounded-xl overflow-hidden border border-stone-200 dark:border-stone-800 bg-surface-light dark:bg-surface-dark">
-            <img
-              src="founder.jpg"
-              alt="Mr. Sumit Bhatia, Founder and Proprietor"
-              class="w-full h-full object-cover object-top"
-              onerror="this.parentElement.innerHTML='<div class=\'h-full flex items-center justify-center p-6 text-center text-xs text-stone-500\'>Founder Portrait<br/>(founder.jpg)</div>'"
-            />
-          </div>
-        </div>
-        <div class="md:col-span-8">
-          <p class="text-xs font-semibold tracking-[0.18em] uppercase text-crimson dark:text-red-400 mb-2">Principal</p>
-          <h2 class="font-serif text-4xl sm:text-5xl text-stone-950 dark:text-white">Mr. Sumit Bhatia</h2>
-          <p class="text-sm text-stone-500 dark:text-stone-400 mt-1 mb-6">Founder &amp; Proprietor · 25+ Years in Credit &amp; Recovery</p>
-          <p class="text-base text-stone-600 dark:text-stone-300 leading-relaxed mb-4">
-            Leads daily agency controls, escalation reviews, and lender relationships with an emphasis on procedural discipline and ethical borrower treatment.
-          </p>
-          <p class="text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
-            Recognized by Axis Bank for partnership governance and operational reliability across assigned retail portfolios.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Clienteles & Recognition -->
-    <section id="credentials" class="py-20 border-b border-stone-200 dark:border-stone-800">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <p class="text-xs font-semibold tracking-[0.18em] uppercase text-crimson dark:text-red-400 mb-2">Clienteles</p>
-        <h2 class="font-serif text-4xl text-stone-950 dark:text-white mb-8">Institutions served</h2>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 mb-16">
-          <div class="px-4 py-3.5 rounded-lg bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 text-xs font-semibold text-stone-800 dark:text-stone-200 text-center">Axis Bank</div>
-          <div class="px-4 py-3.5 rounded-lg bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 text-xs font-semibold text-stone-800 dark:text-stone-200 text-center">HDFC Bank</div>
-          <div class="px-4 py-3.5 rounded-lg bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 text-xs font-semibold text-stone-800 dark:text-stone-200 text-center">ICICI / Kotak*</div>
-          <div class="px-4 py-3.5 rounded-lg bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 text-xs font-semibold text-stone-800 dark:text-stone-200 text-center">Kotak Mahindra</div>
-          <div class="px-4 py-3.5 rounded-lg bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 text-xs font-semibold text-stone-800 dark:text-stone-200 text-center">YES BANK</div>
-          <div class="px-4 py-3.5 rounded-lg bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 text-xs font-semibold text-stone-800 dark:text-stone-200 text-center">Unity SFB</div>
-          <div class="px-4 py-3.5 rounded-lg bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 text-xs font-semibold text-stone-800 dark:text-stone-200 text-center">IDFC First Bank</div>
-        </div>
-        <p class="text-[11px] text-stone-400 -mt-12 mb-12">Includes Indifi Technologies on lending mandates; *remove/adjust placeholder slot as needed.</p>
-
-        <p class="text-xs font-semibold tracking-[0.18em] uppercase text-crimson dark:text-red-400 mb-2">Recognition</p>
-        <h2 class="font-serif text-4xl text-stone-950 dark:text-white mb-8">Documented citations</h2>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <article class="rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 overflow-hidden">
-            <img src="axis-award.jpg" alt="Axis Bank 2024 recognition" class="w-full h-44 object-cover" onerror="this.style.display='none'" />
-            <div class="p-6">
-              <div class="text-xs font-semibold text-crimson dark:text-red-400 mb-1">Axis Bank · 2024</div>
-              <h3 class="font-semibold text-stone-950 dark:text-white mb-2">Excellence in Partnership</h3>
-              <p class="text-sm text-stone-600 dark:text-stone-300">Honored under CARE for sustained portfolio reliability and governance alignment.</p>
-            </div>
-          </article>
-
-          <article class="rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 overflow-hidden">
-            <img src="hdb-agency-award.jpg" alt="HDB Financial Services Agency of the Month" class="w-full h-44 object-cover" onerror="this.style.display='none'" />
-            <div class="p-6">
-              <div class="text-xs font-semibold text-crimson dark:text-red-400 mb-1">HDB Financial · Feb 2021</div>
-              <h3 class="font-semibold text-stone-950 dark:text-white mb-2">Agency of the Month (Personal Loan)</h3>
-              <p class="text-sm text-stone-600 dark:text-stone-300">Cited for consistent bucket resolution across tele-calling and field teams.</p>
-            </div>
-          </article>
-
-          <article class="rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 overflow-hidden">
-            <img src="hdb-star-award.jpg" alt="HDB Financial Services Star of the Month" class="w-full h-44 object-cover" onerror="this.style.display='none'" />
-            <div class="p-6">
-              <div class="text-xs font-semibold text-crimson dark:text-red-400 mb-1">HDB Financial · Feb 2021</div>
-              <h3 class="font-semibold text-stone-950 dark:text-white mb-2">Star of the Month</h3>
-              <p class="text-sm text-stone-600 dark:text-stone-300">Recognized for structured case oversight and protocol adherence.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Careers -->
-    <section id="careers" class="py-20 border-b border-stone-200 dark:border-stone-800">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <p class="text-xs font-semibold tracking-[0.18em] uppercase text-crimson dark:text-red-400 mb-2">Careers</p>
-        <h2 class="font-serif text-4xl text-stone-950 dark:text-white mb-8">Open roles</h2>
-        <div id="roles-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      </div>
-    </section>
-
-    <!-- Forms & Contact -->
-    <section id="contact" class="py-20">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-8">
-        <div class="p-8 rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800">
-          <h2 class="font-serif text-3xl text-stone-950 dark:text-white mb-5">Business Enquiry</h2>
-          <form id="enquiry-form" class="space-y-4">
-            <input id="enq-name" type="text" required placeholder="Your name *" class="w-full px-4 py-2.5 rounded-md bg-canvas-light dark:bg-canvas-dark border border-stone-300 dark:border-stone-700 text-sm" />
-            <input id="enq-org" type="text" placeholder="Bank / NBFC / Fintech" class="w-full px-4 py-2.5 rounded-md bg-canvas-light dark:bg-canvas-dark border border-stone-300 dark:border-stone-700 text-sm" />
-            <div class="grid sm:grid-cols-2 gap-4">
-              <input id="enq-phone" type="tel" required placeholder="Phone (+91) *" class="w-full px-4 py-2.5 rounded-md bg-canvas-light dark:bg-canvas-dark border border-stone-300 dark:border-stone-700 text-sm" />
-              <input id="enq-email" type="email" required placeholder="Work email *" class="w-full px-4 py-2.5 rounded-md bg-canvas-light dark:bg-canvas-dark border border-stone-300 dark:border-stone-700 text-sm" />
-            </div>
-            <textarea id="enq-notes" rows="3" required placeholder="Portfolio region, asset class, or verification scope *" class="w-full px-4 py-2.5 rounded-md bg-canvas-light dark:bg-canvas-dark border border-stone-300 dark:border-stone-700 text-sm"></textarea>
-            <button type="submit" class="w-full py-3 rounded-md bg-crimson hover:bg-crimson-dark text-white text-sm font-medium transition">
-              Send via WhatsApp
-            </button>
-          </form>
-        </div>
-
-        <div id="apply-card" class="p-8 rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800">
-          <h2 class="font-serif text-3xl text-stone-950 dark:text-white mb-5">Job Application</h2>
-          <form id="apply-form" class="space-y-4">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <input id="app-name" type="text" required placeholder="Full name *" class="w-full px-4 py-2.5 rounded-md bg-canvas-light dark:bg-canvas-dark border border-stone-300 dark:border-stone-700 text-sm" />
-              <input id="app-phone" type="tel" required placeholder="Phone (+91) *" class="w-full px-4 py-2.5 rounded-md bg-canvas-light dark:bg-canvas-dark border border-stone-300 dark:border-stone-700 text-sm" />
-            </div>
-            <div class="grid sm:grid-cols-2 gap-4">
-              <input id="app-email" type="email" required placeholder="Email address *" class="w-full px-4 py-2.5 rounded-md bg-canvas-light dark:bg-canvas-dark border border-stone-300 dark:border-stone-700 text-sm" />
-              <input id="app-exp" type="text" required placeholder="Experience (e.g., 2 yrs / Fresher) *" class="w-full px-4 py-2.5 rounded-md bg-canvas-light dark:bg-canvas-dark border border-stone-300 dark:border-stone-700 text-sm" />
-            </div>
-            <select id="app-role" required class="w-full px-4 py-2.5 rounded-md bg-canvas-light dark:bg-canvas-dark border border-stone-300 dark:border-stone-700 text-sm">
-              <option value="">Select position *</option>
-              <option value="Tele-caller - Collections/ Recovery">Tele-caller - Collections/ Recovery</option>
-              <option value="Supervisor - Collections/ Recovery">Supervisor - Collections/ Recovery</option>
-              <option value="Team Leader - Collections/ Recovery">Team Leader - Collections/ Recovery</option>
-              <option value="Field Executive - Collections/ Recovery">Field Executive - Collections/ Recovery</option>
-              <option value="Backend Operator - Admin">Backend Operator - Admin</option>
-              <option value="Others">Others</option>
-            </select>
-            <textarea id="app-notes" rows="2" placeholder="Location preference or notice period" class="w-full px-4 py-2.5 rounded-md bg-canvas-light dark:bg-canvas-dark border border-stone-300 dark:border-stone-700 text-sm"></textarea>
-            <button type="submit" class="w-full py-3 rounded-md border border-stone-300 dark:border-stone-700 hover:border-crimson text-stone-900 dark:text-white text-sm font-medium transition">
-              Submit Application via WhatsApp
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="border-t border-stone-200 dark:border-stone-800 py-12 text-sm text-stone-500 dark:text-stone-400">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid md:grid-cols-3 gap-8">
-      <div>
-        <div class="font-semibold text-stone-950 dark:text-white mb-1">Astute Business Solutions</div>
-        <p class="text-xs">WZ-2/10A, 3rd Floor, Surya Complex, Budella Market, Vikas Puri, New Delhi - 110018</p>
-      </div>
-      <div class="space-y-1 text-xs">
-        <div><a href="tel:+919899199249" class="hover:text-crimson">+91 9899-199249</a> · <a href="tel:+918448952668" class="hover:text-crimson">+91 8448952668</a></div>
-        <div><a href="mailto:sumit.bhatia@astutebusiness.co.in" class="hover:text-crimson">sumit.bhatia@astutebusiness.co.in</a></div>
-      </div>
-      <div class="md:text-right text-xs">© 2026 Astute Business Solutions</div>
-    </div>
-  </footer>
-
-  <!-- Role Modal -->
-  <div id="role-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="max-w-md w-full rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 p-7 relative">
-      <button id="close-role-modal" class="absolute top-4 right-4 text-stone-400 hover:text-stone-900 dark:hover:text-white text-xl">&times;</button>
-      <div id="modal-tag" class="text-xs font-semibold uppercase tracking-wider text-crimson dark:text-red-400"></div>
-      <h3 id="modal-role-title" class="font-serif text-3xl text-stone-950 dark:text-white mt-1 mb-3"></h3>
-      <p id="modal-role-summary" class="text-sm text-stone-600 dark:text-stone-300 mb-3"></p>
-      <p id="modal-role-req" class="text-xs text-stone-500 dark:text-stone-400 mb-6"></p>
-      <button id="modal-select-role" class="w-full py-2.5 rounded-md bg-crimson hover:bg-crimson-dark text-white text-sm font-medium">
-        Apply for this role
-      </button>
-    </div>
-  </div>
-
-  <script>
-    const WA_NUMBER = '919899199249';
-
-    // Theme switcher
-    const root = document.documentElement;
-    const toggleBtn = document.getElementById('theme-toggle');
-    const themeLabel = document.getElementById('theme-label');
-    function syncThemeLabel() {
-      themeLabel.textContent = root.classList.contains('dark') ? 'Light' : 'Dark';
-    }
-    syncThemeLabel();
-    toggleBtn.addEventListener('click', () => {
-      root.classList.toggle('dark');
-      localStorage.setItem('abs-theme', root.classList.contains('dark') ? 'dark' : 'light');
-      syncThemeLabel();
-    });
-
-    // Mobile nav
-    document.getElementById('mobile-toggle').addEventListener('click', () => {
-      document.getElementById('mobile-nav').classList.toggle('hidden');
-    });
-
-    // Roles
-    const roles = [
-      { tag: 'Operations', title: 'Tele-caller - Collections/ Recovery', summary: 'Structured borrower outreach, payment commitments, and disposition logging from New Delhi.', req: 'Clear Hindi/English communication; CRM/dialer familiarity.' },
-      { tag: 'Operations', title: 'Supervisor - Collections/ Recovery', summary: 'Floor supervision, compliance audits, and daily bucket pacing.', req: '2+ years in banking/NBFC collections.' },
-      { tag: 'Operations', title: 'Team Leader - Collections/ Recovery', summary: 'Multi-agent team leadership, escalation handling, and lender MIS reviews.', req: '3+ years managing recovery teams.' },
-      { tag: 'Field', title: 'Field Executive - Collections/ Recovery', summary: 'Borrower visits, address/collateral verification, and authorized collection.', req: 'Valid two-wheeler license; Delhi NCR / UP / Uttarakhand coverage.' },
-      { tag: 'Admin', title: 'Backend Operator - Admin', summary: 'Allocation reconciliation, Excel reporting, and compliance documentation.', req: 'Strong Excel skills and accuracy.' },
-      { tag: 'General', title: 'Others', summary: 'Legal coordination, audit support, or general operations.', req: 'Relevant financial services background.' }
-    ];
-
-    const rolesGrid = document.getElementById('roles-grid');
-    const roleModal = document.getElementById('role-modal');
-    let activeRole = '';
-
-    roles.forEach((r) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'text-left p-6 rounded-xl bg-surface-light dark:bg-surface-dark border border-stone-200 dark:border-stone-800 hover:border-crimson dark:hover:border-red-400 transition';
-      btn.innerHTML = `<div class="text-xs font-semibold uppercase tracking-wider text-crimson dark:text-red-400 mb-1.5">${r.tag}</div><div class="font-semibold text-stone-950 dark:text-white">${r.title}</div><div class="text-xs text-stone-500 mt-3">Details →</div>`;
-      btn.addEventListener('click', () => {
-        activeRole = r.title;
-        document.getElementById('modal-tag').textContent = r.tag;
-        document.getElementById('modal-role-title').textContent = r.title;
-        document.getElementById('modal-role-summary').textContent = r.summary;
-        document.getElementById('modal-role-req').textContent = 'Requirement: ' + r.req;
-        roleModal.classList.remove('hidden');
-      });
-      rolesGrid.appendChild(btn);
-    });
-
-    document.getElementById('close-role-modal').addEventListener('click', () => roleModal.classList.add('hidden'));
-    document.getElementById('modal-select-role').addEventListener('click', () => {
-      roleModal.classList.add('hidden');
-      document.getElementById('app-role').value = activeRole;
-      document.getElementById('apply-card').scrollIntoView({ behavior: 'smooth' });
-    });
-
-    // WhatsApp submissions
-    document.getElementById('enquiry-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const msg = `*ABS Business Enquiry*%0AName: ${encodeURIComponent(enqName.value)}%0AOrg: ${encodeURIComponent(enqOrg.value || 'N/A')}%0APhone: ${encodeURIComponent(enqPhone.value)}%0AEmail: ${encodeURIComponent(enqEmail.value)}%0AScope: ${encodeURIComponent(enqNotes.value)}`;
-      window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank', 'noopener');
-    });
-
-    document.getElementById('apply-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const msg = `*ABS Job Application*%0AName: ${encodeURIComponent(appName.value)}%0APhone: ${encodeURIComponent(appPhone.value)}%0AEmail: ${encodeURIComponent(appEmail.value)}%0AExperience: ${encodeURIComponent(appExp.value)}%0ARole: ${encodeURIComponent(appRole.value)}%0ANotes: ${encodeURIComponent(appNotes.value || 'N/A')}`;
-      window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank', 'noopener');
-    });
-
-    const enqName = document.getElementById('enq-name');
-    const enqOrg = document.getElementById('enq-org');
-    const enqPhone = document.getElementById('enq-phone');
-    const enqEmail = document.getElementById('enq-email');
-    const enqNotes = document.getElementById('enq-notes');
-    const appName = document.getElementById('app-name');
-    const appPhone = document.getElementById('app-phone');
-    const appEmail = document.getElementById('app-email');
-    const appExp = document.getElementById('app-exp');
-    const appRole = document.getElementById('app-role');
-    const appNotes = document.getElementById('app-notes');
-  </script>
-</body>
-</html>
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.04] tracking-tight text-stone-
